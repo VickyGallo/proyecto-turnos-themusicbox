@@ -1,56 +1,45 @@
+import { FindManyOptions } from "typeorm";
+import { appointmentRepository } from "../config/data-source";
 import { ICreateAppointmentDTO } from "../dto/IAppointmentDTO";
-import IAppointment, { AppointmentStatus } from "../interfaces/IAppointment";
+import { Appointment, AppointmentStatus } from "../entities/Appointments";
+import { getUserByIdService } from "./usersService";
 
-const appointmentsDB: IAppointment[] = 
+export const getAllAppointmentsService = async (userId: number | null = null): Promise<Appointment[]> => {
+const options: FindManyOptions<Appointment> = {};
 
-[
-{
-    id: 1,
-    date: new Date('2025-06-15'),
-    time: '09:00',
-    userId: 1,
-    status: AppointmentStatus.ACTIVE
-},
-{
-    id: 2,
-    date: new Date('2025-06-16'),
-    time: '11:30',
-    userId: 2,
-    status: AppointmentStatus.ACTIVE
-},
-{
-    id: 3,
-    date: new Date('2025-06-17'),
-    time: '14:00',
-    userId: 1,
-    status: AppointmentStatus.CANCELLED
+if(userId) {
+    options.where = {
+        user: {
+            id: userId,
+        },
+    };
 }
-];
 
-let appointmentId = 4;
-
-export const getAllAppointmentsService = async (): Promise<IAppointment[]> => {
-    return appointmentsDB;
+    const appointments: Appointment[] = await appointmentRepository.find(options);
+    return appointments;
 };
 
-export const getAllAppointmentsByIdService = async (id: number): Promise<IAppointment> => {
-    const foundAppointment: IAppointment | undefined = appointmentsDB.find((appointment) => appointment.id == id);
+export const getAllAppointmentsByIdService = async (id: number): Promise<Appointment> => {
+    const foundAppointment: Appointment | null = await appointmentRepository.findOne({
+
+    })
     if (!foundAppointment) throw new Error ("Appointment not Found");
     return foundAppointment; 
 };
 
 
-export const CreateAppointmentService = async (appointmentDTO: ICreateAppointmentDTO): Promise<IAppointment> => {
-    const newAppointment: IAppointment = {
-        id: appointmentId,
+export const CreateAppointmentService = async (appointmentDTO: ICreateAppointmentDTO): Promise<Appointment> => {
+    const foundUser = await getUserByIdService(appointmentDTO.userId);
+    
+    const newAppointment: Appointment = appointmentRepository.create({
         date: appointmentDTO.date,
-        status: appointmentDTO.status,
+        status: AppointmentStatus.ACTIVE,
         time: appointmentDTO.time,
-        userId: appointmentDTO.userId
-    };
-    appointmentId++;
-    appointmentsDB.push(newAppointment);
-    return newAppointment;
+        user: foundUser,
+    });
+   const results : Appointment = await appointmentRepository.save(newAppointment);
+
+    return results
 };
 
 export const cancelledAppointmentService = async (id: number): Promise<number> => {
@@ -59,6 +48,7 @@ const foundAppointment = await getAllAppointmentsByIdService(id);
 if (foundAppointment.status == AppointmentStatus.CANCELLED) throw new Error ("El turno ya estaba cancelado");
 
 foundAppointment.status = AppointmentStatus.CANCELLED;
+const results = await appointmentRepository.save(foundAppointment);
 
-return foundAppointment.id;
+return results.id;
 }

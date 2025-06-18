@@ -1,13 +1,11 @@
 import { Request, Response } from 'express';
-import IAppointment from '../interfaces/IAppointment';
 import { cancelledAppointmentService, CreateAppointmentService, getAllAppointmentsByIdService, getAllAppointmentsService } from '../services/appointmentService';
+import { Appointment } from '../entities/Appointments';
 
 export const getAllAppointments = async (_req: Request, res: Response) => {
 try {
-const appointment: IAppointment[] = await getAllAppointmentsService();
-res.status(200).json({
-    data: appointment,
-})
+const appointment: Appointment[] = await getAllAppointmentsService();
+res.status(200).json(appointment);
 } catch (error:unknown) {
     res.status(500).json({
         message: error instanceof Error ? error.message : "Unknown Error",
@@ -19,10 +17,8 @@ res.status(200).json({
 export const getAppointmentByID = async (req: Request, res: Response) => {
 try {
 const {id} = req.params;
-        const appointment: IAppointment = await getAllAppointmentsByIdService(Number(id)); 
-res.status(200).json({
-    data: appointment,
-})
+        const appointment: Appointment = await getAllAppointmentsByIdService(Number(id)); 
+res.status(200).json(appointment);
 } catch (error:unknown) {
     res.status(500).json({
         message: error instanceof Error ? error.message : "Unknown Error",
@@ -33,10 +29,8 @@ res.status(200).json({
 
 export const scheduleAppointment = async (req: Request, res: Response) => {
 try {
-    const appointment: IAppointment = await CreateAppointmentService(req.body); 
-    res.status(200).json({
-    data: appointment,
-})
+    const appointment: Appointment = await CreateAppointmentService(req.body); 
+    res.status(200).json(appointment);
 } catch (error:unknown) {
     res.status(500).json({
         message: error instanceof Error ? error.message : "Unknown Error",
@@ -50,9 +44,7 @@ export const cancelAppointment = async (req: Request, res: Response) => {
 try {
 const {id} = req.params;
         const appointmentId: number = await cancelledAppointmentService(Number(id)); 
-res.status(200).json({
-    data: appointmentId,
-})
+res.status(200).json(appointmentId);
 } catch (error:unknown) {
     res.status(500).json({
         message: error instanceof Error ? error.message : "Unknown Error",

@@ -11,7 +11,7 @@ export interface ICreateAppointmentDTO {
 date: Date;
 time: string;
 userId: number;
-status: AppointmentStatus
+// status: AppointmentStatus
 }
 
 // const newAppointment: IAppointment = {

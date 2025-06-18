@@ -1,6 +1,8 @@
+import { AppDataSource, userRepository } from "../config/data-source";
 import { IUserRegisterDTO, IUserResponseDTO } from "../dto/IUserDTO";
+import { User } from "../entities/User";
 import IUser from "../interfaces/IUser";
-import { createCredential } from "./credentialService";
+import { createCredential, validateCredential } from "./credentialService";
 
 const usersDB: IUser[] = [{
     id: 1,
@@ -22,71 +24,93 @@ const usersDB: IUser[] = [{
 let userId = 3;
 
 export const getAllUsersService = async (): Promise<IUserResponseDTO[]> => {
-  return usersDB.map((user) => ({
+  const users: User[] = await userRepository.find({
+    relations: {
+      appointments: true,
+    }
+  });
+  return users.map((user) => ({
     id: user.id,
     name: user.name,
     birthdate: user.birthdate,
     email: user.email,
     nDni: user.nDni,
+    appointments: user.appointments,
   }));
 };
 
 export const getUserByIdService = async (id: number): Promise<IUserResponseDTO> => {
-  const foundUser: IUser | undefined = usersDB.find((user) => user.id == id);
+  const foundUser: User | null = await userRepository.findOne({
+    where: {
+      id,
+    },
+    relations: {
+      appointments: true,
+    }
+  });
+
   if (!foundUser) throw new Error("User not found");
+
   return {
     id: foundUser.id,
     name: foundUser.name,
     birthdate: foundUser.birthdate,
     email: foundUser.email,
     nDni: foundUser.nDni,
+    appointments: foundUser.appointments,
   };
 };
 
 export const createUser = async (userDTO: IUserRegisterDTO): Promise<IUserResponseDTO> => {
-const newCredentialId = await createCredential(userDTO.username, userDTO.password);
+const resultUser: User = await AppDataSource.transaction(async (entityManager) => {
+const newCredential = await createCredential(entityManager, userDTO.username, userDTO.password);
 
-const newUser: IUser = {
-  id: userId,
-  name: userDTO.name,
-  email: userDTO.email,
-  birthdate: userDTO.birthdate,
-  nDni: userDTO.nDni,
-  credentialsId: newCredentialId,
-};
+const newUser: User = entityManager.create(User, {
+    name: userDTO.name,
+    email: userDTO.email,
+    birthdate: userDTO.birthdate,
+    nDni: userDTO.nDni,
+    credentials: newCredential,
+});
 
-userId++
-usersDB.push(newUser);
+const results = await entityManager.save(User, newUser);
+return results;
+}) 
+
 return {
-  id: newUser.id,
-  name: newUser.name,
-  birthdate: newUser.birthdate,
-  email: newUser.email,
-  nDni: newUser.nDni
+  id: resultUser.id,
+  name: resultUser.name,
+  birthdate: resultUser.birthdate,
+  email: resultUser.email,
+  nDni: resultUser.nDni,
+  appointments: resultUser.appointments
 };
 };
 
+export const loginUserService = async (username: string, password: string) => {
+  const credentialsId: number = await validateCredential(username, password);
 
+  const foundUser: User | null = await userRepository.findOne({
+where: {
+  credentials: {
+    id: credentialsId,
+  },
+},
+relations: {
+      appointments: true,
+    }
+  });
 
-// import { promises } from "dns";
-// import UserDto from "../dto/UserDto";
-// import IUser from "../interfaces/IUser"
+  if (!foundUser) {
+    throw new Error("User not Found");
+  }
 
-// const users: IUser[] = []
-
-// const id: number = 1;
-
-// export const createUserService = async (userData: UserDto): Promise<IUser> => {
-//   const newUser: IUser = {
-//     id,
-//     name: userData.name,
-//     email: userData.email,
-//     active: userData.active
-//   }
-//   users.push(newUser)
-//   return newUser
-// }
-
-// export const getUserService = async () => {}
-
-// export const deleteUserService = async () => {}
+  return {
+    id: foundUser.id,
+  name: foundUser.name,
+  birthdate: foundUser.birthdate,
+  email: foundUser.email,
+  nDni: foundUser.nDni,
+  appointments: foundUser.appointments
+  };
+}

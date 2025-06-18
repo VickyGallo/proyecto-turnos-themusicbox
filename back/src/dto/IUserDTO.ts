@@ -1,9 +1,12 @@
+import { Appointment } from "../entities/Appointments";
+
 export interface IUserResponseDTO {
     id: number;
     name: string;
     email: string;
     birthdate: Date;
-    nDni: number
+    nDni: number;
+    appointments: Appointment[];
 };
 
 export interface IUserRegisterDTO {
