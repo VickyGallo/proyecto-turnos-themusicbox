@@ -1,0 +1,9 @@
+.titulo {
+  font-size: 4rem;
+  color: #ccff00; /* Verde lima */
+  text-align: center;
+  margin-top: 4rem;
+  font-family: 'Arial Black', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
