@@ -1,0 +1,99 @@
+/* front/src/Views/MisTurnos/MisTurnos.module.css */
+@import url('../../styles/variables.css');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+
+.container {
+  min-height: calc(100vh - 4rem); /* Ajuste por el footer y padding-top del App.css */
+  background-color: var(--black);
+  color: var(--white);
+  padding: 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra el contenido */
+  padding-top: 5rem; /* Ajusta si el navbar es más alto/bajo */
+}
+
+.title {
+  font-size: 2rem; /* Tamaño de título ajustado */
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--fluor-yellow);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 2.8rem; /* Tamaño más grande para desktop */
+  }
+}
+
+.appointmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas que se adaptan, mínimo 280px */
+  gap: 1.5rem;
+  max-width: 72rem; /* Ancho máximo para la cuadrícula de tarjetas */
+  margin: 0 auto; /* Centra la cuadrícula */
+  width: 90%; /* Ancho de la cuadrícula */
+}
+
+.loadingMessage,
+.errorMessage,
+.noAppointmentsMessage {
+  text-align: center;
+  width: 100%;
+  font-size: 1.125rem;
+  color: #d1d5db;
+  grid-column: 1 / -1; /* Ocupa todo el ancho de la cuadrícula */
+}
+
+.errorMessage {
+  color: #ef4444;
+}
+
+/* Tus estilos de loading-wave (se mantuvieron aquí, aunque no se usan directamente) */
+.loading-wave {
+  width: 300px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.loading-bar {
+  width: 20px;
+  height: 10px;
+  margin: 0 5px;
+  background-color: var(--magenta);
+  border-radius: 5px;
+  animation: loading-wave-animation 1s ease-in-out infinite;
+}
+
+.loading-bar:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.loading-bar:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.loading-bar:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes loading-wave-animation {
+  0% {
+    height: 10px;
+  }
+
+  50% {
+    height: 50px;
+  }
+
+  100% {
+    height: 10px;
+  }
+}

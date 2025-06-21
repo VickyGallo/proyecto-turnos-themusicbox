@@ -1,0 +1,111 @@
+/* front/src/components/AppointmentCard/AppointmentCard.module.css */
+@import url('../../styles/variables.css');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+.card {
+  padding: 1.25rem; /* p-5 */
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2); /* shadow-lg */
+  border-left-width: 0.5rem; /* border-l-8 */
+  border-right-width: 0.5rem; /* border-r-8 */
+  border-style: solid;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem; /* gap-2 */
+  transition: transform 0.3s ease; /* hover:scale-105 transition duration-300 */
+  width: 100%; /* w-full */
+  box-sizing: border-box; /* Asegura que padding y border no sumen al ancho total */
+}
+
+.card:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* Colores y bordes para tarjetas activas */
+.activeCard {
+  background-color: var(--fluor-yellow); /* bg-[#ffee00] */
+  color: var(--black);
+  border-color: var(--black);
+}
+
+/* Colores y bordes para tarjetas canceladas */
+.cancelledCard {
+  background-color: var(--gray-dark); /* bg-gray-700 */
+  color: var(--white);
+  border-color: var(--black); /* border-gray-900 */
+  opacity: 0.7; /* opacity-70 */
+}
+
+.cardTitle {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 700; /* font-bold */
+  font-family: 'Bebas Neue', sans-serif; /* font-bebas */
+  color: var(--black); /* Color para tarjetas activas */
+}
+
+.cancelledCard .cardTitle {
+  color: var(--white); /* Color para tarjetas canceladas */
+}
+
+.cardDetail {
+  font-size: 1rem; /* text-base */
+  font-weight: 600; /* font-semibold */
+}
+
+/* Estilos para el estado "Activo" */
+.statusActive {
+  background-color: #16a34a; /* bg-green-600 */
+  color: var(--white);
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+  padding: 0.25rem 0.75rem; /* px-3 py-1 */
+  border-radius: 9999px; /* rounded-full */
+  text-transform: uppercase;
+  margin-top: 0.5rem; /* mt-2 */
+  align-self: center; /* self-center */
+}
+
+/* Estilos para el estado "Cancelado" */
+.statusCancelled {
+  background-color: #dc2626; /* bg-red-600 */
+  color: var(--white);
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+  padding: 0.25rem 0.75rem; /* px-3 py-1 */
+  border-radius: 9999px; /* rounded-full */
+  text-transform: uppercase;
+  margin-top: 0.5rem; /* mt-2 */
+  align-self: center; /* self-center */
+}
+
+.cancelButton {
+  margin-top: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: #dc2626;
+  color: var(--white);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.cancelButton:hover {
+  background-color: #b91c1c;
+}
+
+.cancelButton.disabledButton {
+  background-color: #6b7280;
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .card {
+    /* No hay cambios específicos de width aquí ya que el grid se encarga */
+  }
+}

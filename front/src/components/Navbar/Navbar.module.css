@@ -1,29 +1,97 @@
-.navbarconteiner {
-  background-color: #ff00cc; /* Rosa flúo */
-  color: black;
-  padding: 1.5rem;
+/* front/src/components/Navbar/Navbar.module.css */
+@import url('../../styles/variables.css'); /* Asegúrate de importar tus variables */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'); /* Importa Bebas Neue para el título */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--black);
+  color: var(--fluor-yellow); /* Usando --fluor-yellow como color principal de los links */
+  padding: 1rem;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column; /* Por defecto, apila en pantallas pequeñas */
   align-items: center;
-  font-family: 'Arial Black', sans-serif;
+  justify-content: space-between;
+  z-index: 50;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+  border-bottom: 2px solid var(--magenta);
+  box-sizing: border-box; /* Asegura que padding no sume al ancho total */
 }
 
-.navlinks {
-  list-style: none;
+@media (min-width: 640px) { /* A partir de 640px (sm breakpoint), la navbar se vuelve horizontal */
+  .navbar {
+    flex-direction: row; /* Elementos en fila */
+  }
+}
+
+.brandLink {
   display: flex;
-  gap: 2rem;
-  margin: 0;
+  align-items: center;
+  gap: 0.5rem; /* Espacio entre logo y título */
+  margin-bottom: 0.5rem; /* Margen inferior para separar de la navegación en móviles */
+  text-decoration: none; /* Elimina subrayado */
+}
+
+@media (min-width: 640px) { /* sm breakpoint */
+  .brandLink {
+    margin-bottom: 0; /* Elimina margen en desktop */
+  }
+}
+
+.logo {
+  height: 2.5rem; /* Altura del logo */
+  width: auto;
+  border-radius: 9999px; /* Circular */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--fluor-yellow);
+  padding: 0.25rem;
+}
+
+.title {
+  font-size: 1.5rem; /* Ajuste para que no sea demasiado grande en móviles */
+  line-height: 1.2;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--magenta);
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 768px) { /* md breakpoint, si quieres un título más grande en desktop */
+  .title {
+    font-size: 2.25rem; /* Tamaño de título para tabletas y escritorios */
+  }
+}
+
+.navList {
+  display: flex;
+  flex-direction: column; /* Por defecto, apila los enlaces en móviles */
+  align-items: center;
+  gap: 0.75rem; /* Espacio entre los enlaces en móviles */
+  margin-top: 0.5rem;
+  list-style: none; /* Elimina viñetas */
   padding: 0;
 }
 
-.navlinks a {
-  color: black;
-  text-decoration: none;
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
-  text-transform: uppercase;
+@media (min-width: 640px) { /* sm breakpoint */
+  .navList {
+    flex-direction: row; /* Enlaces en fila */
+    gap: 1.5rem; /* Espacio entre enlaces en desktop */
+    margin-top: 0;
+  }
 }
 
-.navlinks a:hover {
-  color: white;
+.navLink {
+  font-size: 1rem; /* Ajuste para que los enlaces no sean demasiado grandes en móviles */
+  font-weight: 600;
+  color: var(--fluor-yellow);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  padding: 0.25rem 0.5rem; /* Pequeño padding para hacerlos más clickeables */
+}
+
+.navLink:hover {
+  color: var(--white);
+  transform: scale(1.05);
 }

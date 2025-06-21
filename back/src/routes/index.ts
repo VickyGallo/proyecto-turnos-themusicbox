@@ -6,7 +6,7 @@ import appoitmentsRouter from "./appointmentsRouter";
 const router: Router = Router();
 
 router.use("/users", usersRouter);
-router.use("/appoitments", appoitmentsRouter);
+router.use("/appointments", appoitmentsRouter);
 
 // router.get("/users");
 

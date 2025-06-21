@@ -1,9 +1,349 @@
-.titulo {
-  font-size: 4rem;
-  color: #ccff00; /* Verde lima */
+/* front/src/Views/Home/Home.module.css */
+@import url('../../styles/variables.css');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap'); /* Para subtítulos si se desea */
+
+
+.homeContainer {
+  min-height: calc(100vh - 4rem); /* Ajuste por el footer y padding-top del App.css */
+  background-color: var(--black);
+  color: var(--white);
+  padding: 1rem 0; /* Padding general, el padding horizontal se maneja en las secciones */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra las secciones horizontalmente */
+  padding-top: 5rem; /* Ajusta este valor si el navbar es más alto/bajo */
+}
+
+/* Base para todas las secciones de contenido */
+.storySection,
+.workSection,
+.relaxSection,
+.appointmentsPreviewSection {
+  width: 90%; /* Ancho base en porcentaje */
+  max-width: 960px; /* Un max-width más ajustado para la estética de la imagen */
+  background: linear-gradient(135deg, var(--gray-dark), var(--black)); /* Degradado de fondo */
+  border-radius: 1rem;
+  padding: 1.5rem; /* Padding interno */
+  margin: 1.5rem auto; /* Margen superior/inferior para separar secciones */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4); /* Sombra más sutil */
+  border: 2px solid; /* Borde sólido, el color se define por sección */
+  transition: transform 0.3s ease;
+  box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+}
+
+/* Efecto hover en las secciones */
+.storySection:hover,
+.workSection:hover,
+.relaxSection:hover,
+.appointmentsPreviewSection:hover {
+  transform: scale(1.01);
+}
+
+/* Specific Styles for The Box Story */
+.storySection {
+  border-color: var(--lime); /* Borde verde lima */
+}
+
+.storyContent {
+  display: flex;
+  flex-direction: column; /* Por defecto apila en móviles */
+  align-items: center;
+  gap: 1.5rem; /* Espacio entre elementos */
   text-align: center;
-  margin-top: 4rem;
-  font-family: 'Arial Black', sans-serif;
+}
+
+@media (min-width: 768px) { /* A partir de tabletas, se vuelven en fila */
+  .storyContent {
+    flex-direction: row;
+    text-align: left;
+    justify-content: center;
+  }
+}
+
+.storyLogo {
+  width: 6rem; /* Tamaño de logo ajustado */
+  height: 6rem;
+  border-radius: 9999px;
+  border: 4px solid var(--magenta);
+  padding: 0.25rem;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 768px) {
+  .storyLogo {
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+.storyText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .storyText {
+    align-items: flex-start;
+  }
+}
+
+.storyTitle {
+  font-size: 2rem; /* Tamaño de título ajustado */
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--magenta);
+  letter-spacing: 0.025em;
+  margin-bottom: 0.5rem; /* Margen inferior ajustado */
+}
+
+@media (min-width: 768px) {
+  .storyTitle {
+    font-size: 2.8rem; /* Tamaño más grande para desktop */
+  }
+}
+
+.storyParagraph {
+  font-size: 1rem; /* Tamaño de párrafo ajustado */
+  line-height: 1.5;
+  max-width: 40rem; /* Ancho máximo para el texto */
+  color: #d1d5db;
+}
+
+@media (min-width: 768px) {
+  .storyParagraph {
+    font-size: 1.1rem;
+  }
+}
+
+/* Titles for Work/Relax/Appointments sections */
+.workTitle,
+.relaxTitle,
+.appointmentsPreviewTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.025em;
+  color: var(--fluor-yellow);
+}
+
+@media (min-width: 768px) {
+  .workTitle,
+  .relaxTitle,
+  .appointmentsPreviewTitle {
+    font-size: 2.8rem;
+  }
+}
+
+/* Gallery Grid Layout */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Columnas que se adaptan, mínimo 250px */
+  gap: 1.5rem;
+}
+
+/* Gallery Grid para Relax Box (solo 2 columnas) */
+.galleryGridHalf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .galleryGridHalf {
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas fijas para tabletas y escritorio */
+  }
+}
+
+
+/* Gallery Item Styles */
+.galleryItem {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--lime);
+  cursor: pointer;
+}
+
+.galleryImage {
+  width: 100%;
+  height: 12rem; /* Altura de la imagen ajustada */
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.galleryItem:hover .galleryImage {
+  transform: scale(1.05);
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.galleryItem:hover .galleryOverlay {
+  opacity: 1;
+}
+
+.galleryOverlay p {
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 3px;
+}
+
+/* Appointments Preview Section */
+.appointmentsPreviewSection {
+  border-color: var(--magenta);
+}
+
+.appointmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Ajuste de columnas para las tarjetas de turno */
+  gap: 1.5rem;
+}
+
+/* Appointment Card (preview) styles - replicated from AppointmentCard.module.css */
+/* Estas clases se mantienen aquí solo para los mocks en Home.jsx */
+.appointmentCard {
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  border-left-width: 0.5rem;
+  border-right-width: 0.5rem;
+  border-style: solid;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  transition: transform 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.appointmentCard:hover {
+  transform: scale(1.02);
+}
+
+.activeCard {
+  background-color: var(--fluor-yellow);
+  color: var(--black);
+  border-color: var(--black);
+}
+
+.cancelledCard {
+  background-color: var(--gray-dark);
+  color: var(--white);
+  border-color: var(--black);
+  opacity: 0.7;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--black);
+}
+
+.cancelledCard .cardTitle {
+  color: var(--white);
+}
+
+.cardDetail {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.statusActive {
+  background-color: #16a34a;
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  align-self: center;
+}
+
+.statusCancelled {
+  background-color: #dc2626;
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  align-self: center;
+}
+
+.cancelButton {
+  margin-top: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: #dc2626;
+  color: var(--white);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.cancelButton:hover {
+  background-color: #b91c1c;
+}
+
+.cancelButton.disabledButton {
+  background-color: #6b7280;
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modalImage {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 20px white;
+  border: 4px solid var(--white);
+  animation: zoomIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
 }
