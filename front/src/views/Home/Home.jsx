@@ -1,9 +1,11 @@
 // front/src/Views/Home/Home.jsx
 import React, { useState } from 'react';
 import styles from './Home.module.css'; // Importa el archivo CSS Module
+import { useNavigate } from 'react-router-dom'; // Importa useNavigate para la navegación programática
 
 function Home() {
   const [modalImg, setModalImg] = useState(null);
+  const navigate = useNavigate(); // Inicializa el hook useNavigate
 
   const openModal = (src) => {
     setModalImg(src);
@@ -11,6 +13,11 @@ function Home() {
 
   const closeModal = () => {
     setModalImg(null);
+  };
+
+  // Función para manejar el clic en el botón "Iniciar Sesión / Registrarse"
+  const handleLoginRegisterClick = () => {
+    navigate('/login'); // Redirige a la página de login
   };
 
   return (
@@ -48,7 +55,7 @@ function Home() {
             <img src="/img/Sala ensayo 2.jpg" alt="Sala de ensayo 2" className={styles.galleryImage} />
             <div className={styles.galleryOverlay}><p>SALA 2</p></div>
           </div>
-        </div>
+          </div>
       </section>
 
       {/* The Relax Box Section */}
@@ -99,6 +106,23 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* Nueva Sección para Acceso a Login/Registro */}
+      <section className={`${styles.profileSection} ${styles.accentColor1}`}> {/* Usamos accentColor1 para esta sección */}
+        <h2 className={`${styles.profileTitle}`}>Mi Perfil</h2>
+        <div className={styles.profileContent}>
+          <p className={styles.profileDescription}>
+            Accede a tus reservas, gestiona tus datos y explora más opciones.
+          </p>
+          <button
+            className={styles.profileButton} // Usamos una nueva clase para este botón
+            onClick={handleLoginRegisterClick}
+          >
+            Iniciar Sesión / Registrarse
+          </button>
+        </div>
+      </section>
+
 
       {/* Modal - Reutiliza tu lógica existente pero con clases CSS Modules */}
       {modalImg && (

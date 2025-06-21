@@ -20,7 +20,8 @@
 .storySection,
 .workSection,
 .relaxSection,
-.appointmentsPreviewSection {
+.appointmentsPreviewSection,
+.profileSection { /* Añadida la clase .profileSection */
   width: 90%; /* Ancho base en porcentaje */
   max-width: 960px; /* Un max-width más ajustado para la estética de la imagen */
   background: linear-gradient(135deg, var(--gray-dark), var(--black)); /* Degradado de fondo */
@@ -37,7 +38,8 @@
 .storySection:hover,
 .workSection:hover,
 .relaxSection:hover,
-.appointmentsPreviewSection:hover {
+.appointmentsPreviewSection:hover,
+.profileSection:hover { /* Añadida la clase .profileSection */
   transform: scale(1.01);
 }
 
@@ -121,7 +123,8 @@
 /* Titles for Work/Relax/Appointments sections */
 .workTitle,
 .relaxTitle,
-.appointmentsPreviewTitle {
+.appointmentsPreviewTitle,
+.profileTitle { /* Añadida la clase .profileTitle */
   font-size: 2rem;
   font-weight: 700;
   font-family: 'Bebas Neue', sans-serif;
@@ -134,7 +137,8 @@
 @media (min-width: 768px) {
   .workTitle,
   .relaxTitle,
-  .appointmentsPreviewTitle {
+  .appointmentsPreviewTitle,
+  .profileTitle { /* Añadida la clase .profileTitle */
     font-size: 2.8rem;
   }
 }
@@ -346,4 +350,47 @@
 @keyframes zoomIn {
   from { transform: scale(0.8); }
   to { transform: scale(1); }
+}
+
+/* --- Nuevos estilos para la sección de Mi Perfil --- */
+.profileSection {
+  border-color: var(--lime); /* Mismo borde que "The Box Story" o puedes elegir otro */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profileContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; /* Espacio entre el párrafo y el botón */
+}
+
+.profileDescription {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #d1d5db;
+  max-width: 30rem; /* Ancho máximo para el texto de descripción */
+  margin-bottom: 0.5rem;
+}
+
+.profileButton {
+  padding: 0.8rem 1.8rem;
+  background-color: var(--magenta); /* Color de botón distintivo */
+  color: var(--white);
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.profileButton:hover {
+  background-color: #e000b3; /* Un magenta ligeramente más oscuro */
+  transform: translateY(-2px);
 }
