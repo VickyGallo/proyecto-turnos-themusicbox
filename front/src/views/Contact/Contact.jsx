@@ -1,6 +1,5 @@
-// front/src/Views/Contact/Contact.jsx
 import React from 'react';
-import styles from './Contact.module.css'; // Importa el archivo CSS Module
+import styles from './Contact.module.css'; 
 
 function Contact() {
   return (

@@ -1,11 +1,12 @@
 // front/src/Views/Home/Home.jsx
-import React, { useState } from 'react';
-import styles from './Home.module.css'; // Importa el archivo CSS Module
-import { useNavigate } from 'react-router-dom'; // Importa useNavigate para la navegación programática
+import React, { useState, useEffect } from 'react';
+import styles from './Home.module.css';
+import { useNavigate } from 'react-router-dom';
 
 function Home() {
   const [modalImg, setModalImg] = useState(null);
-  const navigate = useNavigate(); // Inicializa el hook useNavigate
+  const [userAppointments, setUserAppointments] = useState([]);
+  const navigate = useNavigate();
 
   const openModal = (src) => {
     setModalImg(src);
@@ -15,21 +16,28 @@ function Home() {
     setModalImg(null);
   };
 
-  // Función para manejar el clic en el botón "Iniciar Sesión / Registrarse"
   const handleLoginRegisterClick = () => {
-    navigate('/login'); // Redirige a la página de login
+    navigate('/login');
   };
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem('user'));
+    const allAppointments = JSON.parse(localStorage.getItem('appointments'));
+
+    if (user && Array.isArray(allAppointments)) {
+      const filtered = allAppointments.filter(
+        (appt) => appt.userId === user.id
+      );
+      setUserAppointments(filtered);
+    }
+  }, []);
 
   return (
     <div className={styles.homeContainer}>
-      {/* The Box Story Section */}
+      {/* Story */}
       <section className={styles.storySection}>
         <div className={styles.storyContent}>
-          <img
-            src="/Logo Magenta.png" // O el logo que prefieras para esta sección
-            alt="The Music Box Icon"
-            className={styles.storyLogo}
-          />
+          <img src="/Logo Magenta.png" alt="The Music Box Icon" className={styles.storyLogo} />
           <div className={styles.storyText}>
             <h2 className={styles.storyTitle}>The Box Story</h2>
             <p className={styles.storyParagraph}>
@@ -39,7 +47,7 @@ function Home() {
         </div>
       </section>
 
-      {/* The Work Box Section (Salas de Ensayo) */}
+      {/* Work Section */}
       <section className={styles.workSection}>
         <h2 className={styles.workTitle}>The Work Box</h2>
         <div className={styles.galleryGrid}>
@@ -55,10 +63,10 @@ function Home() {
             <img src="/img/Sala ensayo 2.jpg" alt="Sala de ensayo 2" className={styles.galleryImage} />
             <div className={styles.galleryOverlay}><p>SALA 2</p></div>
           </div>
-          </div>
+        </div>
       </section>
 
-      {/* The Relax Box Section */}
+      {/* Relax Section */}
       <section className={styles.relaxSection}>
         <h2 className={styles.relaxTitle}>The Relax Box</h2>
         <div className={styles.galleryGridHalf}>
@@ -73,58 +81,53 @@ function Home() {
         </div>
       </section>
 
-      {/* Mis Turnos Preview Section - Estática como en tu diseño */}
+      {/* Appointments Preview */}
       <section className={styles.appointmentsPreviewSection}>
         <h2 className={styles.appointmentsPreviewTitle}>Mis Turnos (Próximos)</h2>
-        <div className={styles.appointmentsGrid}>
-          {/* Ejemplo de Tarjeta de Turno 1 - Activo */}
-          <div className={`${styles.appointmentCard} ${styles.activeCard}`}>
-            <h3 className={styles.cardTitle}>ROOM 1</h3>
-            <p className={styles.cardDetail}>Fecha: 21/06/2025</p>
-            <p className={styles.cardDetail}>Hora: 18:00 hs</p>
-            <p className={styles.cardDetail}>Usuario: Maria Gomez</p>
-            <span className={styles.statusActive}>ACTIVO</span>
-            <button className={`${styles.cancelButton} ${styles.activeButton}`}>CANCELAR</button>
+
+        {userAppointments.length === 0 ? (
+          <p className={styles.noAppointments}>No tenés turnos agendados todavía.</p>
+        ) : (
+          <div className={styles.appointmentsGrid}>
+            {userAppointments.map((appt) => (
+              <div
+                key={appt.id}
+                className={`${styles.appointmentCard} ${
+                  appt.status === 'CANCELADO'
+                    ? styles.cancelledCard
+                    : styles.activeCard
+                }`}
+              >
+                <h3 className={styles.cardTitle}>{appt.room}</h3>
+                <p className={styles.cardDetail}>Fecha: {appt.date}</p>
+                <p className={styles.cardDetail}>Hora: {appt.time}</p>
+                <p className={styles.cardDetail}>Usuario: {appt.userName}</p>
+                <span
+                  className={
+                    appt.status === 'CANCELADO'
+                      ? styles.statusCancelled
+                      : styles.statusActive
+                  }
+                >
+                  {appt.status}
+                </span>
+                <button
+                  className={`${styles.cancelButton} ${
+                    appt.status === 'CANCELADO'
+                      ? styles.disabledButton
+                      : styles.activeButton
+                  }`}
+                  disabled
+                >
+                  CANCELAR
+                </button>
+              </div>
+            ))}
           </div>
-          {/* Ejemplo de Tarjeta de Turno 2 - Activo */}
-          <div className={`${styles.appointmentCard} ${styles.activeCard}`}>
-            <h3 className={styles.cardTitle}>ROOM 1</h3>
-            <p className={styles.cardDetail}>Fecha: 22/06/2025</p>
-            <p className={styles.cardDetail}>Hora: 20:00 hs</p>
-            <p className={styles.cardDetail}>Usuario: Vicky Gallo</p>
-            <span className={styles.statusActive}>ACTIVO</span>
-            <button className={`${styles.cancelButton} ${styles.activeButton}`}>CANCELAR</button>
-          </div>
-          {/* Ejemplo de Tarjeta de Turno 3 - Cancelado */}
-          <div className={`${styles.appointmentCard} ${styles.cancelledCard}`}>
-            <h3 className={styles.cardTitle}>SALA DE GRABACION</h3>
-            <p className={styles.cardDetail}>Fecha: 23/06/2025</p>
-            <p className={styles.cardDetail}>Hora: 16:30 hs</p>
-            <p className={styles.cardDetail}>Usuario: Jose Perez</p>
-            <span className={styles.statusCancelled}>CANCELADO</span>
-            <button className={`${styles.cancelButton} ${styles.disabledButton}`} disabled>CANCELAR</button>
-          </div>
-        </div>
+        )}
       </section>
 
-      {/* Nueva Sección para Acceso a Login/Registro */}
-      <section className={`${styles.profileSection} ${styles.accentColor1}`}> {/* Usamos accentColor1 para esta sección */}
-        <h2 className={`${styles.profileTitle}`}>Mi Perfil</h2>
-        <div className={styles.profileContent}>
-          <p className={styles.profileDescription}>
-            Accede a tus reservas, gestiona tus datos y explora más opciones.
-          </p>
-          <button
-            className={styles.profileButton} // Usamos una nueva clase para este botón
-            onClick={handleLoginRegisterClick}
-          >
-            Iniciar Sesión / Registrarse
-          </button>
-        </div>
-      </section>
-
-
-      {/* Modal - Reutiliza tu lógica existente pero con clases CSS Modules */}
+      {/* Modal */}
       {modalImg && (
         <div className={styles.modal} onClick={closeModal}>
           <img src={modalImg} alt="Imagen ampliada" className={styles.modalImage} />

@@ -1,29 +1,33 @@
 // front/src/components/AppointmentCard/AppointmentCard.jsx
 import React from 'react';
-import styles from './AppointmentCard.module.css'; // Importa el archivo CSS Module
+import styles from './AppointmentCard.module.css'; 
 
-function AppointmentCard({ turnos }) {
-  // Determina las clases CSS basadas en el estado
-  const cardClass = turnos.estado === 'CANCELADO' ? styles.cancelledCard : styles.activeCard;
-  const statusClass = turnos.estado === 'CANCELADO' ? styles.statusCancelled : styles.statusActive;
-  const buttonClass = turnos.estado === 'CANCELADO' ? styles.disabledButton : styles.activeButton;
+
+function AppointmentCard({ turno, onCancel }) {
+  const isCancelled = turno.status === 'CANCELADO';
+  const cardClass = isCancelled ? styles.cancelledCard : styles.activeCard;
+  const statusClass = isCancelled ? styles.statusCancelled : styles.statusActive;
+  const buttonClass = isCancelled ? styles.disabledButton : styles.activeButton;
+
+  const formattedDate = turno.date ? new Date(turno.date).toLocaleDateString('es-AR') : 'N/A';
 
   return (
     <div className={`${styles.card} ${cardClass}`}>
       <h3 className={styles.cardTitle}>
-        {turnos.roomName || `ROOM ${turnos.salaId}`}
+        {turno.room || `Sala ${turno.id}`} {}
       </h3>
-      <p className={styles.cardDetail}>Fecha: {turnos.fecha}</p>
-      <p className={styles.cardDetail}>Hora: {turnos.horaInicio} hs</p>
-      <p className={styles.cardDetail}>Usuario: {turnos.usuarioNombre || 'N/A'}</p>
+      <p className={styles.cardDetail}>Fecha: {formattedDate}</p>
+      <p className={styles.cardDetail}>Hora: {turno.time} hs</p>
+      <p className={styles.cardDetail}>Usuario: {turno.userName || 'N/A'}</p> {}
       
       <span className={statusClass}>
-        {turnos.estado}
+        {turno.status}
       </span>
       
       <button 
         className={`${styles.cancelButton} ${buttonClass}`}
-        disabled={turnos.estado === 'CANCELADO'}
+        onClick={() => onCancel(turno.id)} 
+        disabled={isCancelled}
       >
         CANCELAR
       </button>

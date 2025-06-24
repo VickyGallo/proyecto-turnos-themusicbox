@@ -1,14 +1,37 @@
+/* front/src/Styles/variables.css */
 :root {
-  --pink: #ff00cc;
-  --lime: #ccff00;
-  --yellow: #ffee00;
-  --black: #000000;
-  --white: #ffffff;
-}
-:root {
-  --magenta: #ff00cc;
-  --fluor-yellow: #ffee00;
-  --gray: #4e4e4e;
-  --gray-dark: #1a1a1a;
-}
+  
+  --primary-magenta: #ff00cc; 
+  --primary-fluor-yellow: #ffee00; 
+  --primary-lime: #ccff00; 
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray: #4e4e4e; 
+  --color-gray-dark: #1a1a1a; 
 
+  
+  --color-success: #22c55e;
+  --color-error: #ef4444; 
+  --color-active: #16a34a; 
+  --color-cancelled: #dc2626; 
+  --color-disabled-bg: #6b7280; 
+  --color-disabled-text: #d1d5db; 
+
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+
+  
+  --transition-fast: 0.15s ease-in-out;
+  --transition-medium: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
+
+  
+  --rounded-sm: 0.25rem;
+  --rounded-md: 0.5rem;
+  --rounded-lg: 0.75rem;
+  --rounded-xl: 1rem;
+  --rounded-full: 9999px; 
+}

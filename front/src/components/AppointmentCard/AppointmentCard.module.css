@@ -3,109 +3,117 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 .card {
-  padding: 1.25rem; /* p-5 */
-  border-radius: 0.75rem; /* rounded-xl */
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2); /* shadow-lg */
-  border-left-width: 0.5rem; /* border-l-8 */
-  border-right-width: 0.5rem; /* border-r-8 */
+  padding: 1.25rem; 
+  border-radius: var(--rounded-lg); 
+  box-shadow: var(--shadow-lg); 
+  border-left-width: 0.5rem; 
+  border-right-width: 0.5rem; 
   border-style: solid;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem; /* gap-2 */
-  transition: transform 0.3s ease; /* hover:scale-105 transition duration-300 */
-  width: 100%; /* w-full */
-  box-sizing: border-box; /* Asegura que padding y border no sumen al ancho total */
+  gap: 0.5rem; 
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium); 
+  width: 100%; 
+  box-sizing: border-box; 
+  animation: fadeIn 0.6s ease-out;
 }
 
 .card:hover {
-  transform: scale(1.05);
+  transform: scale(1.03); 
+  box-shadow: var(--shadow-xl); 
   cursor: pointer;
 }
 
-/* Colores y bordes para tarjetas activas */
 .activeCard {
-  background-color: var(--fluor-yellow); /* bg-[#ffee00] */
-  color: var(--black);
-  border-color: var(--black);
+  background-color: var(--primary-fluor-yellow); 
+  color: var(--color-black);
+  border-color: var(--color-black);
 }
 
-/* Colores y bordes para tarjetas canceladas */
 .cancelledCard {
-  background-color: var(--gray-dark); /* bg-gray-700 */
-  color: var(--white);
-  border-color: var(--black); /* border-gray-900 */
-  opacity: 0.7; /* opacity-70 */
+  background-color: var(--color-gray-dark); 
+  color: var(--color-white);
+  border-color: var(--color-black); 
+  opacity: 0.7; 
 }
 
 .cardTitle {
-  font-size: 1.25rem; /* text-xl */
-  font-weight: 700; /* font-bold */
-  font-family: 'Bebas Neue', sans-serif; /* font-bebas */
-  color: var(--black); /* Color para tarjetas activas */
+  font-size: 1.25rem; 
+  font-weight: 700; 
+  font-family: 'Bebas Neue', sans-serif; 
+  color: var(--color-black); 
 }
 
 .cancelledCard .cardTitle {
-  color: var(--white); /* Color para tarjetas canceladas */
+  color: var(--color-white); 
 }
 
 .cardDetail {
-  font-size: 1rem; /* text-base */
-  font-weight: 600; /* font-semibold */
+  font-size: 1rem; 
+  font-weight: 600; 
 }
 
-/* Estilos para el estado "Activo" */
 .statusActive {
-  background-color: #16a34a; /* bg-green-600 */
-  color: var(--white);
-  font-size: 0.75rem; /* text-xs */
-  font-weight: 700; /* font-bold */
-  padding: 0.25rem 0.75rem; /* px-3 py-1 */
-  border-radius: 9999px; /* rounded-full */
+  background-color: var(--color-active); 
+  color: var(--color-white);
+  font-size: 0.75rem; 
+  font-weight: 700; 
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rounded-full); 
   text-transform: uppercase;
-  margin-top: 0.5rem; /* mt-2 */
-  align-self: center; /* self-center */
+  margin-top: 0.5rem; 
+  align-self: center; 
 }
 
-/* Estilos para el estado "Cancelado" */
 .statusCancelled {
-  background-color: #dc2626; /* bg-red-600 */
-  color: var(--white);
-  font-size: 0.75rem; /* text-xs */
-  font-weight: 700; /* font-bold */
-  padding: 0.25rem 0.75rem; /* px-3 py-1 */
-  border-radius: 9999px; /* rounded-full */
+  background-color: var(--color-cancelled); 
+  color: var(--color-white);
+  font-size: 0.75rem; 
+  font-weight: 700; 
+  padding: 0.25rem 0.75rem; 
+  border-radius: var(--rounded-full); 
   text-transform: uppercase;
-  margin-top: 0.5rem; /* mt-2 */
-  align-self: center; /* self-center */
+  margin-top: 0.5rem; 
+  align-self: center; 
 }
 
 .cancelButton {
   margin-top: 0.75rem;
   width: 100%;
   padding: 0.5rem 1rem;
-  background-color: #dc2626;
-  color: var(--white);
+  background-color: var(--color-cancelled);
+  color: var(--color-white);
   font-weight: 700;
-  border-radius: 0.5rem;
-  transition: background-color 0.3s ease;
+  border-radius: var(--rounded-md);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
   border: none;
+  box-shadow: var(--shadow-sm);
 }
 
-.cancelButton:hover {
-  background-color: #b91c1c;
+.cancelButton:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-cancelled) 90%, black);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.cancelButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
 }
 
 .cancelButton.disabledButton {
-  background-color: #6b7280;
-  color: #d1d5db;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
 }
 
-/* Responsive adjustments */
-@media (min-width: 768px) {
-  .card {
-    /* No hay cambios específicos de width aquí ya que el grid se encarga */
-  }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

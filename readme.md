@@ -53,12 +53,6 @@
 - Editar datos personales (mail, telefono direccion)
 
 
-ideas para seguir mañana con: 19/06
-
-✅ Cajas de turnos más chicas, una sola línea.
-
-✅ Navbar con más estilo, animación y el logo (ya guardado en assets).
-
-✅ Tipografías similares a FUNLAB (grosas, impactantes).
-
-✅ Cajas con nombres laterales semicortados (como en la imagen de referencia).
+ideas para seguir mañana con: 23/06
+Implementar Tailwind CSS: Explorar cómo integrar Tailwind para simplificar y reducir la cantidad de CSS personalizado.
+Simplificar y limpiar el código: Revisar el código existente para optimizarlo y hacerlo más conciso.

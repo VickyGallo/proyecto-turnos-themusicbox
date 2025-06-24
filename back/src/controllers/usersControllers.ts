@@ -1,113 +1,119 @@
-    // back/src/controllers/usersController.ts
-    import { Request, Response } from "express";
-    import { createUser, getAllUsersService, getUserByIdService, loginUserService } from "../services/usersService";
-    import { IUserResponseDTO } from "../dto/IUserDTO";
+// back/src/controllers/usersController.ts
+import { Request, Response } from "express";
+import { createUser, getAllUsersService, getUserByIdService, loginUserService } from "../services/usersService";
 
-    export const getAllUsers = async (_req: Request, res: Response) => {
-        try {
-            const users: IUserResponseDTO[] = await getAllUsersService();
-            res.status(200).json(users); // No 'return' aquí, la función termina después de enviar la respuesta
-        } catch (error: unknown) {
-            console.error("Error en getAllUsers:", error);
-            if (error instanceof Error && error.message === "User not found") {
-                res.status(404).json({ message: error.message }); // No 'return' aquí
-            } else {
-                res.status(500).json({
-                    message: error instanceof Error ? error.message : "Error desconocido al obtener usuarios.",
-                });
+export const getAllUsers = async (_req: Request, res: Response) => {
+    try {
+        const users = await getAllUsersService();
+        res.status(200).json(users);
+    } catch (error: unknown) {
+        console.error("Error en getAllUsers:", error);
+        if (error instanceof Error) {
+            if (error.message === "No users found") {
+                return res.status(404).json({ message: error.message });
             }
+            return res.status(500).json({ message: error.message });
         }
-    };
+        res.status(500).json({ message: "Error desconocido al obtener usuarios." });
+    }
+};
 
-    export const getUserById = async (req: Request, res: Response) => {
-        try {
-            const { id } = req.params;
-            const user: IUserResponseDTO = await getUserByIdService(Number(id));
-            res.status(200).json(user); // No 'return' aquí
-        } catch (error: unknown) {
-            console.error("Error en getUserById:", error);
-            if (error instanceof Error && error.message === "User not found") {
-                res.status(404).json({ message: error.message }); // No 'return' aquí
-            } else {
-                res.status(500).json({
-                    message: error instanceof Error ? error.message : "Error desconocido al obtener usuario por ID.",
-                });
+export const getUserById = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const user = await getUserByIdService(Number(id));
+        res.status(200).json(user);
+    } catch (error: unknown) {
+        console.error("Error en getUserById:", error);
+        if (error instanceof Error) {
+            if (error.message === "User not found") {
+                return res.status(404).json({ message: error.message });
             }
+            return res.status(500).json({ message: error.message });
         }
-    };
+        res.status(500).json({ message: "Error desconocido al obtener usuario por ID." });
+    }
+};
 
-    export const register = async (req: Request, res: Response) => {
-        try {
-            // Extrae TODOS los campos requeridos por IUserRegisterDTO
-            const { name, username, email, birthdate, nDni, password } = req.body;
+export const register = async (req: Request, res: Response) => {
+    try {
+        const { name, username, email, birthdate, nDni, password, confirmPassword } = req.body;
 
-            // Validación básica de todos los campos
-            if (!name || !username || !email || !birthdate || !nDni || !password) {
-                res.status(400).json({ message: 'Todos los campos (nombre, nombre de usuario, email, fecha de nacimiento, DNI y contraseña) son requeridos para el registro.' });
-                return; // Importante: retornar aquí para salir temprano y no enviar más de una respuesta
-            }
-
-            // Convertir birthdate a Date si llega como string ISO (el input type="date" lo envía así)
-            // Asegúrate de que createUser o tu modelo TypeORM manejen la conversión.
-            const userToCreate = {
-                name,
-                username,
-                email,
-                birthdate: new Date(birthdate), // Convertir a Date
-                nDni: Number(nDni),             // Asegurar que sea número
-                password
-            };
-
-            const user: IUserResponseDTO = await createUser(userToCreate);
-
-            res.status(201).json({
-                message: "Usuario registrado exitosamente!", // Mensaje de éxito
-                user // Datos del usuario registrado
-            }); // No 'return' aquí
-        } catch (error: unknown) {
-            console.error("Error en register:", error);
-            res.status(500).json({
-                message: error instanceof Error ? error.message : "Error desconocido al registrar usuario.",
-            }); // No 'return' aquí
+        if (!name || !username || !email || !birthdate || !nDni || !password || !confirmPassword) {
+            return res.status(400).json({ message: 'Todos los campos son requeridos para el registro.' });
         }
-    };
-
-    export const login = async (req: Request, res: Response) => {
-        try {
-            // El frontend ahora envía 'username' en lugar de 'email' para el login
-            const { username, password } = req.body;
-
-            if (!username || !password) {
-                res.status(400).json({ message: 'Nombre de usuario y contraseña son requeridos para el login.' });
-                return; // Importante: retornar aquí para salir temprano
-            }
-
-            // Pasa el username (no email) al servicio de login
-            const user: IUserResponseDTO = await loginUserService(username, password);
-
-            res.status(200).json({
-                login: true,
-                user,
-                message: "Inicio de sesión exitoso!" // Mensaje de éxito
-            }); // No 'return' aquí
-        } catch (error: unknown) {
-            console.error("Error en login:", error);
-            if (error instanceof Error && error.message === "Credenciales inválidas") {
-                res.status(401).json({ message: error.message }); // No 'return' aquí
-            } else {
-                res.status(500).json({
-                    message: error instanceof Error ? error.message : "Error desconocido al intentar iniciar sesión.",
-                });
-            }
+        if (password !== confirmPassword) {
+            return res.status(400).json({ message: 'Las contraseñas no coinciden.' });
         }
-    };
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            return res.status(400).json({ message: 'Formato de email inválido.' });
+        }
+        if (!/^\d{7,8}$/.test(String(nDni))) { 
+            return res.status(400).json({ message: 'El DNI debe tener 7 u 8 dígitos numéricos.' });
+        }
+        if (password.length < 6 || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+            return res.status(400).json({ message: 'La contraseña debe tener al menos 6 caracteres, una mayúscula y un número.' });
+        }
 
-    // Asegúrate de que estas funciones también tienen los parámetros Request y Response
-    // Incluso si no los usas aún, TypeScript de Express los espera.
-    export const getUser = async (_req: Request, _res: Response) => {
-        _res.status(501).send("GET /users/id no implementado aún."); // Implementación placeholder
-    };
-    export const deleteUser = async (_req: Request, _res: Response) => {
-        _res.status(501).send("DELETE /users no implementado aún."); // Implementación placeholder
-    };
-    
+        const birthdateAsDate = new Date(birthdate);
+        const nDniAsNumber = Number(nDni);
+
+        const user = await createUser({
+            name,
+            username,
+            email,
+            birthdate: birthdateAsDate,
+            nDni: nDniAsNumber,
+            password
+        });
+
+        res.status(201).json({
+            message: "Usuario registrado exitosamente!",
+            user
+        });
+    } catch (error: unknown) {
+        console.error("Error en register:", error);
+        if (error instanceof Error) {
+            if (error.message.includes("ya está registrado")) {
+                return res.status(409).json({ message: error.message });
+            }
+
+            return res.status(400).json({ message: error.message }); 
+        }
+        res.status(500).json({ message: "Error desconocido al registrar usuario." });
+    }
+};
+
+export const login = async (req: Request, res: Response) => {
+    try {
+        const { username, password } = req.body;
+
+        if (!username || !password) {
+            return res.status(400).json({ message: 'Nombre de usuario y contraseña son requeridos para el login.' });
+        }
+
+        const user = await loginUserService(username, password);
+
+        res.status(200).json({
+            login: true,
+            user,
+            message: "Inicio de sesión exitoso!"
+        });
+    } catch (error: unknown) {
+        console.error("Error en login:", error);
+        if (error instanceof Error) {
+            if (error.message === "Credenciales inválidas" || error.message.includes("User not found")) { 
+                return res.status(401).json({ message: "Credenciales inválidas." }); 
+            }
+            return res.status(500).json({ message: error.message });
+        }
+        res.status(500).json({ message: "Error desconocido al intentar iniciar sesión." });
+    }
+};
+
+export const getUser = async (_req: Request, _res: Response) => {
+    _res.status(501).send("GET /users/id no implementado aún.");
+};
+export const deleteUser = async (_req: Request, _res: Response) => {
+    _res.status(501).send("DELETE /users no implementado aún.");
+};

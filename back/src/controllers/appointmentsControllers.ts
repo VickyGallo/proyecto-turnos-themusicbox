@@ -1,57 +1,50 @@
+// back/src/controllers/appointmentsController.ts
 import { Request, Response } from 'express';
-import { cancelledAppointmentService, CreateAppointmentService, getAllAppointmentsByIdService, getAllAppointmentsService } from '../services/appointmentService';
-import { Appointment } from '../entities/Appointments';
 
-export const getAllAppointments = async (_req: Request, res: Response) => {
-try {
-const appointment: Appointment[] = await getAllAppointmentsService();
-res.status(200).json(appointment);
-} catch (error:unknown) {
-    res.status(500).json({
-        message: error instanceof Error ? error.message : "Unknown Error",
-    })
-};
-  // res.status(200).send('Obtener el listado de todos los turnos de todos los usuarios');
+export const getAllAppointments = async (req: Request, res: Response) => {
+  try {
+    res.status(200).json([]); 
+  } catch (error: unknown) {
+    console.error("Error en getAllAppointments:", error);
+    res.status(500).json({ message: "Error al obtener turnos." });
+  }
 };
 
-export const getAppointmentByID = async (req: Request, res: Response) => {
-try {
-const {id} = req.params;
-        const appointment: Appointment = await getAllAppointmentsByIdService(Number(id)); 
-res.status(200).json(appointment);
-} catch (error:unknown) {
-    res.status(500).json({
-        message: error instanceof Error ? error.message : "Unknown Error",
-    })
-};
-  // res.status(200).send('Obtener el detalle de un turno específico');
+
+export const getAppointmentById = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    res.status(200).json({ id: Number(id), message: `Detalle del turno con ID: ${id}` }); 
+  } catch (error: unknown) {
+    console.error("Error en getAppointmentById:", error);
+    res.status(404).json({ message: "Turno no encontrado." });
+  }
 };
 
 export const scheduleAppointment = async (req: Request, res: Response) => {
-try {
-    const appointment: Appointment = await CreateAppointmentService(req.body); 
-    res.status(200).json(appointment);
-} catch (error:unknown) {
-    res.status(500).json({
-        message: error instanceof Error ? error.message : "Unknown Error",
-    })
-};
+  try {
+    const { userId, room, date, time } = req.body; 
+    if (!userId || !room || !date || !time) {
+      return res.status(400).json({ message: "Faltan datos para agendar el turno." });
+    }
 
-  // res.status(201).send('Agendar un nuevo turno');
+    res.status(201).json({ message: "Turno agendado exitosamente (mock)!", appointment: { id: Date.now(), userId, room, date, time, status: 'PENDIENTE' } });
+  } catch (error: unknown) {
+    console.error("Error en scheduleAppointment:", error);
+    res.status(500).json({ message: "Error al agendar el turno." });
+  }
 };
 
 export const cancelAppointment = async (req: Request, res: Response) => {
-try {
-const {id} = req.params;
-        const appointmentId: number = await cancelledAppointmentService(Number(id)); 
-res.status(200).json(appointmentId);
-} catch (error:unknown) {
-    res.status(500).json({
-        message: error instanceof Error ? error.message : "Unknown Error",
-    })
+  try {
+    const { id } = req.body; 
+    if (!id) {
+      return res.status(400).json({ message: "ID de turno es requerido para cancelar." });
+    }
+    
+    res.status(200).json({ message: `Turno ${id} cancelado exitosamente (mock)!` });
+  } catch (error: unknown) {
+    console.error("Error en cancelAppointment:", error);
+    res.status(404).json({ message: "Turno no encontrado o no se pudo cancelar." });
+  }
 };
-
-  // res.status(200).send('Cambiar el estatus de un turno a “cancelled"');
-};
-
-

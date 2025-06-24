@@ -1,24 +1,23 @@
-    /* front/src/App.css */
-    /* Importa las variables CSS si las usas globalmente */
-    @import url('./styles/variables.css');
+/* front/src/App.css */
+@import url('./styles/variables.css'); 
 
-    .layout-container {
-      min-height: 100vh;
-      background-color: var(--black); /* Usando variable */
-      color: var(--white); /* Usando variable */
-      padding-top: 5rem; /* Espacio para el navbar fijo */
-      box-sizing: border-box; /* Asegura que padding no sume al ancho total */
-    }
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-black); 
+  color: var(--color-white); 
+  box-sizing: border-box; 
+}
 
-    .footer {
-      width: 100%;
-      background-color: var(--gray-dark); /* Color oscuro del footer */
-      padding: 1rem;
-      text-align: center;
-      font-size: 0.875rem; /* sm:text-sm */
-      color: var(--fluor-yellow); /* Color amarillo fluorescente */
-      box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1); /* shadow-lg */
-      border-top: 2px solid var(--magenta); /* border-t-2 border-[#ff00cc] */
-      margin-top: auto; /* Empuja el footer hacia abajo */
-    }
-    
+.footer {
+  width: 100%;
+  background-color: var(--color-gray-dark); 
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem; 
+  color: var(--primary-fluor-yellow); 
+  box-shadow: var(--shadow-sm); 
+  border-top: 2px solid var(--primary-magenta); 
+  margin-top: auto; 
+}

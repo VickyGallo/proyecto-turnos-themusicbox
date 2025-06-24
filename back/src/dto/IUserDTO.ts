@@ -1,13 +1,15 @@
+// back/src/dto/IUserDTO.ts
 import { Appointment } from "../entities/Appointments";
 
 export interface IUserResponseDTO {
     id: number;
     name: string;
+    username: string; 
     email: string;
     birthdate: Date;
     nDni: number;
-    appointments: Appointment[];
-};
+    appointments: Appointment[]; 
+}
 
 export interface IUserRegisterDTO {
     name: string;
@@ -15,14 +17,5 @@ export interface IUserRegisterDTO {
     birthdate: Date;
     nDni: number;
     username: string;
-    password: string
+    password: string;
 }
-
-
-// interface IUserDto {
-//   name: string;
-//   email: string;
-//   active: boolean;
-// }
-
-// export default IUserDto;

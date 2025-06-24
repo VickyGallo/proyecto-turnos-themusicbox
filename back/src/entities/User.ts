@@ -1,4 +1,4 @@
-import { profile } from "console";
+// back/src/entities/User.ts
 import { Column, Entity, JoinColumn, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Credential } from "./Credential";
 import { Appointment } from "./Appointments";
@@ -8,28 +8,33 @@ import { Appointment } from "./Appointments";
 })
 export class User {
     @PrimaryGeneratedColumn()
-  id: number;
+    id: number;
 
-@Column()
-  name: string;
+    @Column()
+    name: string;
 
-  @Column({
-    unique: true,
-  })
-  email: string;
+    @Column({
+        unique: true, 
+    })
+    username: string; 
 
-  @Column({ type: "date" })
-  birthdate: Date;
+    @Column({
+        unique: true,
+    })
+    email: string;
 
-  @Column({
-    unique: true,
-  })
-  nDni: number;
+    @Column({ type: "date" })
+    birthdate: Date;
 
-  @OneToOne(() => Credential)
-  @JoinColumn()
-  credentials: Credential;
+    @Column({
+        unique: true,
+    })
+    nDni: number;
 
-  @OneToMany(() => Appointment, (appointment) => appointment.user)
-  appointments: Appointment[];
+    @OneToOne(() => Credential, credential => credential.user) 
+    @JoinColumn()
+    credentials: Credential;
+
+    @OneToMany(() => Appointment, (appointment) => appointment.user)
+    appointments: Appointment[];
 }

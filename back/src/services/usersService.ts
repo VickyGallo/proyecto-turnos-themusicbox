@@ -1,116 +1,107 @@
-import { AppDataSource, userRepository } from "../config/data-source";
-import { IUserRegisterDTO, IUserResponseDTO } from "../dto/IUserDTO";
+// back/src/services/usersService.ts
+import { AppDataSource } from "../config/data-source";
 import { User } from "../entities/User";
-import IUser from "../interfaces/IUser";
-import { createCredential, validateCredential } from "./credentialService";
+import { Credential } from "../entities/Credential";
+import { IUserRegisterDTO, IUserResponseDTO } from "../dto/IUserDTO";
+import { createCredential, validateCredential } from "./credentialService"; 
 
-const usersDB: IUser[] = [{
-    id: 1,
-    name: "Juan Pérez",
-    email: "juan.perez@email.com",
-    birthdate: new Date("1990-05-15"),
-    nDni: 12345678,
-    credentialsId: 1,
-},
-{
-    id: 2,
-    name: "Ana Gómez",
-    email: "ana.gomez@email.com",
-    birthdate: new Date("1985-10-22"),
-    nDni: 87654321,
-    credentialsId: 2,
-}];
+export const userRepository = AppDataSource.getRepository(User);
+export const credentialRepository = AppDataSource.getRepository(Credential);
 
-let userId = 3;
+export const createUser = async (userData: IUserRegisterDTO): Promise<IUserResponseDTO> => {
+    const existingUserByEmail = await userRepository.findOne({ where: { email: userData.email } });
+    if (existingUserByEmail) {
+        throw new Error("El email ya está registrado.");
+    }
+    const existingUserByUsername = await userRepository.findOne({ where: { username: userData.username } });
+    if (existingUserByUsername) {
+        throw new Error("El nombre de usuario ya está registrado.");
+    }
+    const existingUserByDni = await userRepository.findOne({ where: { nDni: userData.nDni } });
+    if (existingUserByDni) {
+        throw new Error("El DNI ya está registrado.");
+    }
+
+    return await AppDataSource.transaction(async entityManager => {
+        const newUser = entityManager.create(User, {
+            name: userData.name,
+            username: userData.username, 
+            email: userData.email,
+            birthdate: userData.birthdate,
+            nDni: userData.nDni,
+        });
+
+        const savedUser = await entityManager.save(User, newUser);
+
+        const newCredential = await createCredential(entityManager, userData.username, userData.password); // Asumo que createCredential espera username y password
+        newCredential.user = savedUser; 
+        await entityManager.save(Credential, newCredential);
+
+        return {
+            id: savedUser.id,
+            name: savedUser.name,
+            username: savedUser.username, 
+            email: savedUser.email,
+            birthdate: savedUser.birthdate,
+            nDni: savedUser.nDni,
+            appointments: [] 
+        };
+    });
+};
 
 export const getAllUsersService = async (): Promise<IUserResponseDTO[]> => {
-  const users: User[] = await userRepository.find({
-    relations: {
-      appointments: true,
+    const users = await userRepository.find({ relations: ['appointments', 'credentials'] }); 
+    if (!users || users.length === 0) {
+        throw new Error("No users found");
     }
-  });
-  return users.map((user) => ({
-    id: user.id,
-    name: user.name,
-    birthdate: user.birthdate,
-    email: user.email,
-    nDni: user.nDni,
-    appointments: user.appointments,
-  }));
+    return users.map(user => ({
+        id: user.id,
+        name: user.name,
+        username: user.username, 
+        email: user.email,
+        birthdate: user.birthdate,
+        nDni: user.nDni,
+        appointments: user.appointments || [],
+    }));
 };
 
 export const getUserByIdService = async (id: number): Promise<IUserResponseDTO> => {
-  const foundUser: User | null = await userRepository.findOne({
-    where: {
-      id,
-    },
-    relations: {
-      appointments: true,
+    const user = await userRepository.findOne({ where: { id }, relations: ['appointments', 'credentials'] }); 
+    if (!user) {
+        throw new Error("User not found");
     }
-  });
-
-  if (!foundUser) throw new Error("User not found");
-
-  return {
-    id: foundUser.id,
-    name: foundUser.name,
-    birthdate: foundUser.birthdate,
-    email: foundUser.email,
-    nDni: foundUser.nDni,
-    appointments: foundUser.appointments,
-  };
+    return {
+        id: user.id,
+        name: user.name,
+        username: user.username, 
+        email: user.email,
+        birthdate: user.birthdate,
+        nDni: user.nDni,
+        appointments: user.appointments || [],
+    };
 };
 
-export const createUser = async (userDTO: IUserRegisterDTO): Promise<IUserResponseDTO> => {
-const resultUser: User = await AppDataSource.transaction(async (entityManager) => {
-const newCredential = await createCredential(entityManager, userDTO.username, userDTO.password);
+export const loginUserService = async (usernameOrEmail: string, passwordAttempt: string): Promise<IUserResponseDTO> => {
+    const credentialsId: number = await validateCredential(usernameOrEmail, passwordAttempt);
 
-const newUser: User = entityManager.create(User, {
-    name: userDTO.name,
-    email: userDTO.email,
-    birthdate: userDTO.birthdate,
-    nDni: userDTO.nDni,
-    credentials: newCredential,
-});
+    const foundUser = await userRepository.findOne({
+        where: {
+            credentials: { id: credentialsId }
+        },
+        relations: ['appointments', 'credentials']
+    });
 
-const results = await entityManager.save(User, newUser);
-return results;
-}) 
-
-return {
-  id: resultUser.id,
-  name: resultUser.name,
-  birthdate: resultUser.birthdate,
-  email: resultUser.email,
-  nDni: resultUser.nDni,
-  appointments: resultUser.appointments
-};
-};
-
-export const loginUserService = async (username: string, password: string) => {
-  const credentialsId: number = await validateCredential(username, password);
-
-  const foundUser: User | null = await userRepository.findOne({
-where: {
-  credentials: {
-    id: credentialsId,
-  },
-},
-relations: {
-      appointments: true,
+    if (!foundUser) {
+        throw new Error("User not found associated with provided credentials."); 
     }
-  });
 
-  if (!foundUser) {
-    throw new Error("User not Found");
-  }
-
-  return {
-    id: foundUser.id,
-  name: foundUser.name,
-  birthdate: foundUser.birthdate,
-  email: foundUser.email,
-  nDni: foundUser.nDni,
-  appointments: foundUser.appointments
-  };
-}
+    return {
+        id: foundUser.id,
+        name: foundUser.name,
+        username: foundUser.username, 
+        email: foundUser.email,
+        birthdate: foundUser.birthdate,
+        nDni: foundUser.nDni,
+        appointments: foundUser.appointments || []
+    };
+};

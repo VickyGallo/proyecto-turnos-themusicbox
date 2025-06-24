@@ -1,0 +1,123 @@
+/* front/src/components/RegisterForm/RegisterForm.module.css */
+@import url('../../styles/variables.css'); 
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+.form {
+  background: linear-gradient(135deg, var(--color-gray-dark), var(--color-black));
+  border-radius: var(--rounded-lg);
+  padding: 2rem; 
+  margin: 1rem auto;
+  box-shadow: var(--shadow-xl);
+  border: 2px solid var(--primary-lime); 
+  max-width: 32rem; 
+  width: 100%; 
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; 
+  box-sizing: border-box;
+  animation: fadeInUp 0.6s ease-out; 
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--primary-fluor-yellow); 
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 2.8rem;
+  }
+}
+
+.form label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 0.25rem;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-gray);
+  background-color: var(--color-gray-dark);
+  color: var(--color-white);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input:focus {
+  border-color: var(--primary-magenta);
+  box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.2);
+}
+
+.inputError { 
+  border-color: var(--color-error) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+
+.errorText {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.submitButton {
+  padding: 0.8rem 1.8rem;
+  background-color: var(--primary-fluor-yellow);
+  color: var(--color-black);
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: var(--rounded-md);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  margin-top: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--primary-fluor-yellow) 90%, black);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.submitButton:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
+.successMessage {
+  color: var(--color-success);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.errorMessage {
+  color: var(--color-error);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

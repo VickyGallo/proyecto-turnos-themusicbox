@@ -1,124 +1,39 @@
 /* front/src/views/Register/Register.module.css */
-@import url('../../styles/variables.css');
+@import url('../../styles/variables.css'); 
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 .registerContainer {
-  min-height: calc(100vh - 4rem); /* Ajusta por el footer y padding-top del App.css */
-  background-color: var(--black);
-  color: var(--white);
+  min-height: calc(100vh - 4rem); 
+  background-color: var(--color-black);
+  color: var(--color-white);
   padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  padding-top: 6rem;
 }
 
-.title {
+
+.title { 
   font-size: 2.25rem;
   font-weight: 700;
   font-family: 'Bebas Neue', sans-serif;
-  color: var(--fluor-yellow);
+  color: var(--primary-fluor-yellow);
   text-align: center;
   margin-bottom: 2rem;
   letter-spacing: 0.025em;
+  animation: fadeInDown 0.5s ease-out; 
 }
 
 @media (min-width: 768px) {
   .title {
-    font-size: 3rem;
+    font-size: 2.8rem;
   }
 }
 
-.registerForm {
-  background: linear-gradient(135deg, var(--gray-dark), var(--black));
-  border-radius: 0.75rem;
-  padding: 1.5rem 1.5rem;
-  margin: 1rem auto;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
-  border-width: 2px;
-  border-style: solid;
-  border-color: var(--magenta);
-  max-width: 28rem; /* Ancho máximo del formulario */
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem; /* Espacio entre grupos de formulario */
-  box-sizing: border-box;
-}
-
-.formGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.formGroup label {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--white);
-}
-
-.formGroup input {
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--gray);
-  background-color: var(--gray-dark);
-  color: var(--white);
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.formGroup input:focus {
-  border-color: var(--fluor-yellow);
-  box-shadow: 0 0 0 3px rgba(255, 238, 0, 0.3); /* Sombra de enfoque amarillo flúor */
-}
-
-.inputError {
-  border-color: #ef4444 !important; /* Rojo para errores */
-}
-
-.errorText {
-  color: #ef4444; /* Rojo para el texto de error */
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
-}
-
-.submitButton {
-  padding: 0.75rem 1.5rem;
-  background-color: var(--magenta);
-  color: var(--white);
-  font-size: 1.125rem;
-  font-weight: 700;
-  border-radius: 0.5rem;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-  margin-top: 1rem;
-}
-
-.submitButton:hover:not(:disabled) {
-  background-color: #e000b3; /* Un magenta ligeramente más oscuro */
-  transform: translateY(-1px);
-}
-
-.submitButton:disabled {
-  background-color: var(--gray);
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.successMessage {
-  color: #22c55e; /* Verde brillante */
-  font-weight: 600;
-  text-align: center;
-  margin-top: 0.5rem;
-}
-
-.errorMessage {
-  color: #ef4444; /* Rojo */
-  font-weight: 600;
-  text-align: center;
-  margin-top: 0.5rem;
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
