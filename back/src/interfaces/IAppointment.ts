@@ -1,7 +1,3 @@
-// Turnos
-
-// import { CANCELLED } from "dns";
-
 export enum AppointmentStatus {
   ACTIVE = "active",
   PENDING = "pending",
@@ -14,9 +10,7 @@ export interface IAppointment {
   date: Date;
   time: string;
   userId: number;   
-  // durationHours: number;
-status: AppointmentStatus
-  // status: 'Pendiente' | 'Confirmado' | 'Cancelado'; 
+  status: AppointmentStatus
 };
 
 export default IAppointment

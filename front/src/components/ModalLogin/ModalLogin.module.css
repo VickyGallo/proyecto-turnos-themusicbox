@@ -1,7 +1,7 @@
 /* front/src/components/ModalLogin/ModalLogin.module.css */
 @import url('../../styles/variables.css');
 
-.overlay {
+.modalOverlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -12,57 +12,35 @@
   justify-content: center;
   align-items: center;
   z-index: 1000; /* Asegura que esté por encima de todo */
-  animation: fadeIn 0.3s ease-out forwards;
 }
 
-.modal {
+.modalContent {
   background: linear-gradient(135deg, var(--gray-dark), var(--black));
-  border-radius: 1rem;
-  padding: 1.5rem; /* Padding interno */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Sombra más pronunciada */
-  border: 2px solid var(--fluor-yellow); /* Borde amarillo flúor */
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--fluor-yellow); /* Borde llamativo */
   position: relative;
-  max-width: 90%; /* Asegura que el modal no sea demasiado ancho */
-  width: 28rem; /* Ancho fijo para el formulario, ajustado al LoginForm */
-  animation: zoomIn 0.3s ease-out forwards;
-  box-sizing: border-box; /* Incluye padding y borde en el ancho total */
-}
-
-.modal h2 { /* Si decides mantener un h2 aquí */
-  font-family: 'Bebas Neue', sans-serif;
-  color: var(--magenta);
-  text-align: center;
-  margin-bottom: 1rem;
-  font-size: 1.8rem;
-  letter-spacing: 0.05em;
+  max-width: 90%;
+  width: 28rem; /* Ancho fijo para el modal */
+  box-sizing: border-box;
 }
 
 .closeButton {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.75rem;
+  right: 0.75rem;
   background: none;
   border: none;
+  font-size: 2rem;
   color: var(--white);
-  font-size: 1.8rem;
   cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease;
+  line-height: 1;
   padding: 0.25rem;
-  line-height: 1; /* Evita espacio extra */
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .closeButton:hover {
-  color: #ef4444; /* Rojo para cerrar */
-  transform: scale(1.2);
-}
-
-/* Animaciones */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes zoomIn {
-  from { transform: scale(0.9); }
-  to { transform: scale(1); }
+  color: var(--magenta);
+  transform: scale(1.1);
 }

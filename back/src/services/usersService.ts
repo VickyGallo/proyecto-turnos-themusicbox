@@ -33,7 +33,7 @@ export const createUser = async (userData: IUserRegisterDTO): Promise<IUserRespo
 
         const savedUser = await entityManager.save(User, newUser);
 
-        const newCredential = await createCredential(entityManager, userData.username, userData.password); // Asumo que createCredential espera username y password
+        const newCredential = await createCredential(entityManager, userData.username, userData.password); 
         newCredential.user = savedUser; 
         await entityManager.save(Credential, newCredential);
 
@@ -86,9 +86,9 @@ export const loginUserService = async (usernameOrEmail: string, passwordAttempt:
 
     const foundUser = await userRepository.findOne({
         where: {
-            credentials: { id: credentialsId }
+            credentials: { id: credentialsId } 
         },
-        relations: ['appointments', 'credentials']
+        relations: ['appointments', 'credentials'] 
     });
 
     if (!foundUser) {

@@ -12,7 +12,7 @@ export const AppDataSource = new DataSource({
     username: DB_USERNAME || "test",
     password: DB_PASSWORD || "test",
     database: DB_NAME || "test",
-    synchronize: true,
+    synchronize: false, 
     logging: false,
     entities: [Credential, User, Appointment],
     subscribers: [],

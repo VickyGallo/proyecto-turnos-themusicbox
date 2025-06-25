@@ -1,5 +1,5 @@
 // back/src/entities/Credential.ts
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm"; 
 import { User } from "./User"; 
 
 @Entity({
@@ -19,6 +19,5 @@ export class Credential {
     password: string;
 
     @OneToOne(() => User, user => user.credentials)
-    @JoinColumn()
-    user: User;
+    user: User; 
 }

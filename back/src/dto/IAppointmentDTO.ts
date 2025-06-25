@@ -1,20 +1,22 @@
-// type AppointmentStatus = "active" | 'cancelled'
-
-import { AppointmentStatus } from "../interfaces/IAppointment";
-
-// export enum AppointmentStatus {
-//     ACTIVE = "active",
-//     CANCELLED = "cancelled"
-// }
-
+// back/src/dto/IAppointmentDTO.ts
 export interface ICreateAppointmentDTO {
-date: Date;
-time: string;
-userId: number;
-// status: AppointmentStatus
+    userId: number;
+    date: string;
+    time: string;
+    description: string;
 }
 
-// const newAppointment: IAppointment = {
-//     status: AppointmentStatus.ACTIVE,
-// }
-
+export interface IAppointmentResponseDTO {
+    id: number;
+    date: string; 
+    time: string;
+    status: string;
+    description: string;
+    user?: {
+      id: number;
+      username: string;
+      email: string;
+      name: string;
+      nDni: number; 
+    }
+}

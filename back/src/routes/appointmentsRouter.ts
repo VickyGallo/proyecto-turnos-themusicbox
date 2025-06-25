@@ -1,23 +1,18 @@
+// back/src/routes/appointmentsRouter.ts
 import { Router } from 'express';
-import { cancelAppointment, getAllAppointments, getAppointmentById, scheduleAppointment } from '../controllers/appointmentsControllers';
-import catchAsync from '../utils/catchAsync';
+import { 
+    getAllAppointments, 
+    getAppointmentById, 
+    scheduleAppointment, 
+    cancelAppointment 
+} from '../controllers/appointmentsControllers'; 
+import catchAsync from '../utils/catchAsync'; 
 
-const appoitmentsRouter = Router();
+const appointmentsRouter = Router();
 
-// appoitmentsRouter.get('/', getAllAppointments);
+appointmentsRouter.get('/', catchAsync(getAllAppointments));             
+appointmentsRouter.get('/:id', catchAsync(getAppointmentById));          
+appointmentsRouter.post('/schedule', catchAsync(scheduleAppointment));   
+appointmentsRouter.put('/cancel', catchAsync(cancelAppointment));        
 
-// appoitmentsRouter.get('/:id', getAppointmentByID);
-
-// appoitmentsRouter.post('/schedule', scheduleAppointment);
-
-// appoitmentsRouter.put('/cancel/:id', cancelAppointment);
-
-appoitmentsRouter.get('/', catchAsync(getAllAppointments));            
-
-appoitmentsRouter.get('/:id', catchAsync(getAppointmentById));          
-
-appoitmentsRouter.post('/schedule', catchAsync(scheduleAppointment));   
-
-appoitmentsRouter.put('/cancel', catchAsync(cancelAppointment));
-
-export default appoitmentsRouter;
+export default appointmentsRouter;

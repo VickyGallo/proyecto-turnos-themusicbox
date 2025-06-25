@@ -27,7 +27,7 @@ function RegisterForm() {
       .required('La fecha de nacimiento es requerida.')
       .max(new Date(), 'La fecha de nacimiento no puede ser en el futuro.')
       .nullable(),
-    nDni: Yup.string() 
+    nDni: Yup.string() // Mantenemos string para la regex, pero el input es type="number"
       .matches(/^\d{7,8}$/, 'El DNI debe tener 7 u 8 dígitos numéricos.')
       .required('El DNI es requerido.'),
     password: Yup.string()
@@ -40,8 +40,9 @@ function RegisterForm() {
       .required('Debes confirmar la contraseña.'),
   });
 
-  const handleSubmit = async (values, { resetForm, setStatus }) => {
+  const handleSubmit = async (values, { resetForm, setStatus, setSubmitting }) => { // Añadimos setSubmitting
     try {
+      setSubmitting(true); // Deshabilita el botón mientras se envía
       const birthdateToSend = values.birthdate ? new Date(values.birthdate).toISOString().split('T')[0] : null;
 
       const response = await axios.post('http://localhost:3000/users/register', {
@@ -64,12 +65,14 @@ function RegisterForm() {
     } catch (error) {
       console.error('Error al registrar usuario:', error);
       setStatus({ error: error.response?.data?.message || 'Error al registrar. Verificá los datos o intentá de nuevo.' });
+    } finally {
+      setSubmitting(false); // Siempre rehabilita el botón
     }
   };
 
   return (
     <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={handleSubmit}>
-      {({ status }) => (
+      {({ status, isValid, isSubmitting }) => ( // <-- Destructuramos 'isValid' e 'isSubmitting'
         <Form className={styles.form}>
           <h2 className={styles.title}>Registrarse</h2>
 
@@ -104,7 +107,9 @@ function RegisterForm() {
           {status && status.success && <div className={styles.successMessage}>{status.success}</div>}
           {status && status.error && <div className={styles.errorMessage}>{status.error}</div>}
 
-          <button type="submit" className={styles.button}>Registrarme</button>
+          <button type="submit" className={styles.button} disabled={!isValid || isSubmitting}> {/* <-- Usamos !isValid e isSubmitting */}
+            {isSubmitting ? 'Registrando...' : 'Registrarme'}
+          </button>
         </Form>
       )}
     </Formik>

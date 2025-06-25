@@ -1,30 +1,36 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+// back/src/entities/Appointments.ts
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, JoinColumn } from "typeorm";
 import { User } from "./User";
 
 export enum AppointmentStatus {
-  ACTIVE = "active",
-  CANCELLED = "cancelled"
+    ACTIVE = "ACTIVO", 
+    CANCELLED = "CANCELADO" 
 }
+
 @Entity({
-    name: "appointments",
+    name: "appointments", 
 })
 export class Appointment {
     @PrimaryGeneratedColumn()
     id: number;
     
-    @Column({ type: "date" })
-    date: Date;
+    @Column({ type: "date" }) 
+    date: Date; 
 
-@Column()
+    @Column()
     time: string;
 
-@Column({
-    type: "enum",
-    enum: AppointmentStatus,
-    default: AppointmentStatus.ACTIVE,
-})
+    @Column({ length: 255, nullable: true }) 
+    description: string;
+
+    @Column({
+        type: "enum",
+        enum: AppointmentStatus,
+        default: AppointmentStatus.ACTIVE,
+    })
     status: AppointmentStatus;
 
     @ManyToOne(() => User, (user) => user.appointments)
-    user: User;
+    @JoinColumn({ name: 'userId' }) 
+    user: User; 
 }

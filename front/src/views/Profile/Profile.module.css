@@ -1,0 +1,71 @@
+/* front/src/views/Profile/Profile.module.css */
+@import url('../../styles/variables.css');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+.container {
+  min-height: calc(100vh - 4rem);
+  background-color: var(--black);
+  color: var(--white);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: 5rem; /* Ajusta por el navbar */
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--fluor-yellow);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 3rem;
+  }
+}
+
+.profileInfo {
+  background: linear-gradient(135deg, var(--gray-dark), var(--black));
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--magenta);
+  max-width: 28rem;
+  width: 100%;
+  text-align: left;
+}
+
+.profileInfo p {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.profileInfo strong {
+  color: var(--fluor-yellow);
+}
+
+.logoutButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #dc2626; /* Rojo para cerrar sesión */
+  color: var(--white);
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.logoutButton:hover {
+  background-color: #b91c1c;
+  transform: translateY(-1px);
+}

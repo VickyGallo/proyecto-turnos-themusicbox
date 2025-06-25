@@ -1,5 +1,5 @@
 // front/src/components/LoginForm/LoginForm.jsx
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react'; 
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { UserContext } from '../../context/UserContext'; 
@@ -7,9 +7,12 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import styles from './LoginForm.module.css';
 
-function LoginForm({ onSuccess }) {
+function LoginForm({ onSuccess }) { // onSuccess se usa para cerrar el modal
   const { setUser, fetchUserAppointments } = useContext(UserContext); 
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false); 
+  const [apiMessage, setApiMessage] = useState(''); 
+  const [isSuccess, setIsSuccess] = useState(null);
 
   const initialValues = {
     username: '', 
@@ -22,29 +25,59 @@ function LoginForm({ onSuccess }) {
   });
 
   const handleSubmit = async (values, { resetForm, setStatus }) => {
+    setIsLoading(true);
+    setApiMessage(''); 
+
     try {
+      console.log('--- LOGIN REQUEST ---');
+      console.log('Sending login request with:', values);
+
       const res = await axios.post('http://localhost:3000/users/login', {
-        username: values.username,
+        username: values.username, 
         password: values.password
       });
 
+      console.log('Backend login response status:', res.status);
+      console.log('Backend login response data:', res.data);
+      console.log('---------------------');
+
       if (res.status === 200) {
+        if (!res.data.user) {
+          console.error('ERROR: Backend response missing user data:', res.data);
+          setApiMessage('Respuesta de usuario inválida del servidor.');
+          setIsSuccess(false);
+          setIsLoading(false);
+          return;
+        }
+
         const userData = res.data.user;
-        setUser(userData); 
+        setUser(userData);
         
-        await fetchUserAppointments(userData.id); 
+        if (userData.id) {
+          await fetchUserAppointments(userData.id); 
+        } else {
+          console.warn('User ID missing from login response, cannot fetch appointments.');
+        }
 
         resetForm();
-        setStatus({ success: res.data.message || 'Inicio de sesión exitoso!' });
+        setApiMessage(res.data.message || 'Inicio de sesión exitoso!');
+        setIsSuccess(true);
         
         setTimeout(() => {
-          onSuccess?.();
-          navigate('/perfil');
+          onSuccess?.(); 
+          navigate('/mis-turnos'); 
         }, 1500);
+      } else {
+         setApiMessage(res.data.message || `Error inesperado: Código de estado ${res.status}`);
+         setIsSuccess(false);
       }
     } catch (error) {
-      console.error('Error en login:', error);
-      setStatus({ error: error.response?.data?.message || 'Credenciales inválidas. Inténtalo de nuevo.' });
+      console.error('Error en login (catch block):', error.response?.data || error.message || error);
+      const errorMessage = error.response?.data?.message || 'Hubo un error al iniciar sesión. Inténtalo de nuevo.';
+      setApiMessage(errorMessage);
+      setIsSuccess(false);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -63,16 +96,21 @@ function LoginForm({ onSuccess }) {
             <Field name="password" type="password" className={styles.input} />
             <ErrorMessage name="password" component="div" className={styles.error} />
 
-            {status && status.success && <div className={styles.successMessage}>{status.success}</div>}
-            {status && status.error && <div className={styles.errorMessage}>{status.error}</div>}
+            {apiMessage && ( 
+              <div className={isSuccess ? styles.successMessage : styles.errorMessage}>
+                {apiMessage}
+              </div>
+            )}
 
-            <button type="submit" className={styles.button}>Ingresar</button>
+            <button type="submit" className={styles.button} disabled={isLoading}>
+              {isLoading ? 'Ingresando...' : 'Ingresar'}
+            </button>
           </Form>
         )}
       </Formik>
 
       <p className={styles.registerLink}>
-        ¿No tenés cuenta? <Link to="/register">Registrate acá</Link>
+        ¿No tenés cuenta? <Link to="/register" onClick={onSuccess}>Registrate acá</Link> 
       </p>
     </div>
   );

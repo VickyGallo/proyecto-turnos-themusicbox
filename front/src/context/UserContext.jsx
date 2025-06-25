@@ -1,66 +1,83 @@
 // front/src/context/UserContext.jsx
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 
-export const UserContext = createContext();
+export const UserContext = createContext(null);
 
-export function UserProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const storedUser = localStorage.getItem("user");
-    return storedUser ? JSON.parse(storedUser) : null;
+export const UserProvider = ({ children }) => {
+  const [user, setUserState] = useState(() => {
+    try {
+      const storedUser = localStorage.getItem('user');
+      return storedUser ? JSON.parse(storedUser) : null;
+    } catch (error) {
+      console.error("Error al parsear el usuario de localStorage:", error);
+      return null;
+    }
   });
-
 
   const [userAppointments, setUserAppointments] = useState(() => {
-    return []; 
+    try {
+      const storedAppointments = localStorage.getItem('userAppointments');
+      return storedAppointments ? JSON.parse(storedAppointments) : [];
+    } catch (error) {
+      console.error("Error al parsear los turnos de localStorage:", error);
+      return [];
+    }
   });
 
-
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem("user", JSON.stringify(user));
-      fetchUserAppointments(user.id); 
+  const setUser = (userData) => {
+    setUserState(userData);
+    if (userData) {
+      localStorage.setItem('user', JSON.stringify(userData));
     } else {
-      localStorage.removeItem("user");
-      setUserAppointments([]);
-    }
-  }, [user]);
-
-
-  const fetchUserAppointments = async (userId) => {
-    try {
-      const response = await axios.get(`http://localhost:3000/users/${userId}`);
-      if (response.status === 200 && response.data.appointments) {
-        setUserAppointments(response.data.appointments);
-        localStorage.setItem("userAppointments", JSON.stringify(response.data.appointments));
-      } else {
-        setUserAppointments([]);
-        localStorage.removeItem("userAppointments");
-      }
-    } catch (error) {
-      console.error("Error fetching user appointments:", error);
-      setUserAppointments([]); 
-      localStorage.removeItem("userAppointments");
+      localStorage.removeItem('user');
     }
   };
 
-
   const logoutUser = () => {
-    setUser(null);
-    };
+    setUser(null); 
+    setUserAppointments([]); 
+    localStorage.removeItem('user'); 
+    localStorage.removeItem('userAppointments'); 
+  };
+
+  const fetchUserAppointments = useCallback(async (userId) => {
+    if (!userId) {
+      setUserAppointments([]);
+      localStorage.removeItem('userAppointments');
+      return;
+    }
+    try {
+      console.log(userId);
+      const response = await axios.get(`http://localhost:3000/appointments?userId=${userId}`);
+      console.log(response.data)
+      setUserAppointments(response.data);
+      localStorage.setItem('userAppointments', JSON.stringify(response.data));
+    } catch (error) {
+      console.error('Error al obtener los turnos del usuario:', error);
+      setUserAppointments([]);
+      localStorage.removeItem('userAppointments');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user && user.id) {
+      fetchUserAppointments(user.id);
+    }
+  }, [user, fetchUserAppointments]); 
+
+  const contextValue = {
+    user,
+    setUser,
+    logoutUser,
+    userAppointments,
+    setUserAppointments, 
+    fetchUserAppointments
+  };
 
   return (
-    <UserContext.Provider
-      value={{ 
-        user, 
-        setUser, 
-        userAppointments, 
-        setUserAppointments, 
-        fetchUserAppointments, 
-        logoutUser 
-      }}
-    >
+    <UserContext.Provider value={contextValue}>
       {children}
     </UserContext.Provider>
   );
-}
+};

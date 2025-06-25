@@ -1,85 +1,77 @@
-// front/src/views/MisTurnos/MisTurnos.jsx
+// front/src/Views/MisTurnos/MisTurnos.jsx
 import React, { useEffect, useState, useContext } from 'react';
-import { UserContext } from '../../context/UserContext';
-import { useNavigate } from 'react-router-dom';
-import styles from './MisTurnos.module.css';
-import AppointmentCard from '../../components/AppointmentCard/AppointmentCard';
 import axios from 'axios';
+import AppointmentCard from '../../components/AppointmentCard/AppointmentCard'; 
+import styles from './MisTurnos.module.css'; 
+import { UserContext } from '../../context/UserContext'; 
+import { useNavigate } from 'react-router-dom';
 
 function MisTurnos() {
+  const { user, userAppointments, setUserAppointments, fetchUserAppointments } = useContext(UserContext);
   const navigate = useNavigate();
-  const { user, userAppointments, setUserAppointments } = useContext(UserContext);
-  const [loading, setLoading] = useState(true); 
-  const [error, setError] = useState(null); 
+
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!user) {
-      navigate('/');
-      return;
+      navigate('/login'); 
+      setLoading(false);
+    } else {
+      fetchUserAppointments(user.id)
+        .then(() => setLoading(false))
+        .catch(() => setLoading(false));
     }
-    setLoading(false);
-  }, [user, navigate]); 
+  }, [user, navigate, fetchUserAppointments]);
 
   const handleCancelAppointment = async (appointmentId) => {
+    if (!user || !user.id) {
+      setError('Debes estar logueado para cancelar turnos.');
+      return;
+    }
     try {
-      // Petición al backend para cancelar el turno
-      const response = await axios.put('http://localhost:3000/appointments/cancel', { id: appointmentId });
-      
+      const response = await axios.put(`http://localhost:3000/appointments/cancel`, {
+        appointmentId: appointmentId,
+        userId: user.id 
+      });
+
       if (response.status === 200) {
-        const updatedAppointments = userAppointments.map((appt) =>
-          appt.id === appointmentId ? { ...appt, status: 'CANCELADO' } : appt
+        setUserAppointments(prevAppointments => 
+          prevAppointments.map(app => 
+            app.id === appointmentId ? { ...app, status: 'CANCELADO' } : app
+          )
         );
-        setUserAppointments(updatedAppointments);
-        console.log(`Turno ${appointmentId} cancelado exitosamente.`);
+        setError(null); 
       }
-    } catch (cancelError) {
-      console.error('Error al cancelar el turno:', cancelError);
-      setError(cancelError.response?.data?.message || 'Error al cancelar el turno. Inténtalo de nuevo.');
+    } catch (err) {
+      console.error('Error al cancelar turno:', err.response?.data || err.message);
+      setError(err.response?.data?.message || 'Error al cancelar el turno.');
     }
   };
 
-  if (loading) {
-    return (
-      <div className={styles.container}>
-        <h2 className={styles.title}>Mis Turnos</h2>
-        <div className={styles.loadingMessage}>Cargando turnos...</div>
-        <div className={styles.loadingWave}>
-          <div className={styles.loadingBar}></div>
-          <div className={styles.loadingBar}></div>
-          <div className={styles.loadingBar}></div>
-          <div className={styles.loadingBar}></div>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className={styles.container}>
-        <h2 className={styles.title}>Mis Turnos</h2>
-        <p className={styles.errorMessage}>{error}</p>
-      </div>
-    );
-  }
-
   return (
-    <div className={styles.container}>
+    <main className={styles.container}>
       <h2 className={styles.title}>Mis Turnos</h2>
-
-      {userAppointments.length === 0 ? (
-        <p className={styles.noAppointmentsMessage}>Aún no tenés turnos agendados.</p>
-      ) : (
-        <div className={styles.appointmentsGrid}> {}
-          {userAppointments.map((appt) => (
-            <AppointmentCard 
-              key={appt.id} 
-              turno={appt} 
-              onCancel={handleCancelAppointment} 
-            />
-          ))}
-        </div>
-      )}
-    </div>
+      <div className={styles.appointmentsGrid}>
+        {loading ? (
+          <div className={styles.loadingMessage}>Cargando turnos...</div>
+        ) : error ? (
+          <h3 className={styles.errorMessage}>{error}</h3>
+        ) : (
+          userAppointments.length > 0 ? (
+            userAppointments.map((turno) => (
+              <AppointmentCard 
+                key={turno.id} 
+                turno={turno} 
+                onCancel={handleCancelAppointment} 
+              />
+            ))
+          ) : (
+            <p className={styles.noAppointmentsMessage}>No tienes turnos agendados por el momento.</p>
+          )
+        )}
+      </div>
+    </main>
   );
 }
 
